@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Good Morning Angel☀️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Georgia, serif;
+}
+
+body {
+    height: 100vh;
+    background: linear-gradient(to top, #ffecd2, #fcb69f);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Scene */
+.scene {
+    width: 100%;
+    max-width: 500px;
+    height: 600px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ================= SUN ================= */
+
+.sun-container {
+    text-align: center;
+    cursor: pointer;
+    z-index: 10;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.sun-container img {
+    width: 220px;
+    display: block;
+    margin: 0 auto;
+    animation: float 3s ease-in-out infinite;
+    user-select: none;
+    pointer-events: none; /* Important: prevents blocking parent click */
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+}
+
+.sun-container:hover {
+    transform: scale(1.05);
+}
+
+.sun-container h2 {
+    margin-top: 15px;
+    color: #444;
+}
+
+.sun-container p {
+    font-size: 14px;
+    color: #555;
+}
+
+/* Hide Sun */
+.sun-container.hide {
+    opacity: 0;
+    transform: scale(0.8);
+    pointer-events: none;
+}
+
+/* ================= POETRY CARD ================= */
+
+.poetry-card {
+    position: absolute;
+    width: 90%;
+    max-width: 420px;
+    height: 80%;
+    background: #fffdf7;
+    border-radius: 15px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+    padding: 25px;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 1s ease, transform 1s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.poetry-card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.poetry-card h2 {
+    text-align: center;
+    color: #ff8c42;
+}
+
+.poetry-content {
+    margin-top: 10px;
+    overflow-y: auto;
+    flex: 1;
+    line-height: 1.8;
+    font-size: 16px;
+    color: #444;
+    scroll-behavior: smooth;
+    padding-right: 8px;
+}
+
+.poetry-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.poetry-content::-webkit-scrollbar-thumb {
+    background: #fcb69f;
+    border-radius: 3px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+
+    <!-- SUN -->
+    <div class="sun-container" id="sun">
+        <img src="sunsmiling.png" alt="Smiling Sun">
+        <h2>Good Morning ☀️</h2>
+        <p>Click the sun</p>
+    </div>
+
+    <!-- POETRY -->
+    <div class="poetry-card" id="poetryCard">
+        <h2>Good Morning, Sunshine 💛</h2>
+        <div class="poetry-content">
+            Good morning, beautiful.<br><br>
+
+            The sun rose today just to match your glow.<br>
+            The sky stretched softly,<br>
+            welcoming a brand new beginning.<br><br>
+
+            May today greet you with calm confidence,<br>
+            small wins,<br>
+            and unexpected smiles.<br><br>
+
+            You are stronger than yesterday,<br>
+            wiser than last week,<br>
+            and braver than you think.<br><br>
+
+            If the world feels heavy,<br>
+            breathe deeply.<br>
+            You are capable of amazing things.<br><br>
+
+            Walk into this day knowing<br>
+            someone believes in you completely.<br><br>
+
+            Shine bright.<br>
+            Smile often.<br>
+            And make today yours. ☀️💛
+        </div>
+    </div>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const sun = document.getElementById("sun");
+    const poetryCard = document.getElementById("poetryCard");
+
+    sun.addEventListener("click", function() {
+        sun.classList.add("hide");
+
+        setTimeout(function() {
+            poetryCard.classList.add("show");
+        }, 600);
+    });
+});
+</script>
+
+</body>
+</html>
